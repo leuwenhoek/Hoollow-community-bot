@@ -2,6 +2,7 @@ import discord
 import os
 from discord.ext import commands
 from dotenv import load_dotenv
+import webserver
 
 load_dotenv()
 
@@ -46,5 +47,6 @@ async def on_message(message):
 
     await bot.process_commands(message)
 
+webserver.keep_alive()
 if __name__ == "__main__":
     bot.run(TOKEN)
